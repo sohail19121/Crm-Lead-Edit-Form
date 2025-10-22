@@ -1,0 +1,236 @@
+<odoo>
+
+  <template id="lead_edit_template" name="Lead Edit Form">
+    <t t-call="website.layout">
+      <style>
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .form-card {
+          animation: fadeIn 0.6s ease-out;
+        }
+        .form-control:focus {
+          background-color: #ffffff;
+          box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+          border-color: #007bff;
+        }
+        .btn-submit-lead {
+          transition: all 0.3s ease;
+        }
+        .btn-submit-lead:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+        }
+        .form-control.is-invalid {
+          border-color: #dc3545;
+        }
+        .invalid-feedback {
+          display: none; /* Hide by default */
+          color: #dc3545;
+          font-size: 0.875em;
+        }
+        .form-control.is-invalid + .invalid-feedback {
+          display: block; /* Show when input is invalid */
+        }
+      </style>
+
+      <div class="wrap" style="background: linear-gradient(120deg, #f8f9fa, #eef4f7); min-height: 80vh;">
+        <div class="container my-5 py-5">
+          <div class="row justify-content-center">
+            <div class="col-lg-7">
+              <div class="card shadow-lg border-0 rounded-4 p-4 p-md-5 form-card">
+                <div class="card-body">
+                  
+                  <div class="text-center mb-4">
+                    <h3 class="fw-bold mt-4">Update Your Information</h3>
+                    <p class="text-muted">Please ensure your details are correct.</p>
+                  </div>
+
+                  <form method="post" id="lead_edit_form" novalidate="novalidate">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    
+                    <div class="mb-3 input-group-lg">
+                      <label for="name" class="form-label fw-semibold">Full Name</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fa fa-user text-muted"/></span>
+                        <input type="text" id="name" name="name" class="form-control border-0" style="background-color: #f8f9fa;" t-att-value="lead.name" required="1"/>
+                      </div>
+                    </div>
+                    
+                    <div class="mb-3 input-group-lg">
+                      <label for="email_from" class="form-label fw-semibold">Email Address</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fa fa-envelope text-muted"/></span>
+                        <input type="email" id="email_from" name="email_from" class="form-control border-0" style="background-color: #f8f9fa;" t-att-value="lead.email_from" required="1"/>
+                      </div>
+                      <div class="invalid-feedback" id="email_error">Please enter a valid email address.</div>
+                    </div>
+                    
+                    <div class="mb-3 input-group-lg">
+                      <label for="phone" class="form-label fw-semibold">Phone Number</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fa fa-phone text-muted"/></span>
+                        <input type="text" id="phone" name="phone" class="form-control border-0" style="background-color: #f8f9fa;" t-att-value="lead.phone"/>
+                      </div>
+                      <div class="invalid-feedback" id="phone_error">Please enter a valid phone number (e.g., +91 9876543210).</div>
+                    </div>
+                    
+                    <div class="d-grid mt-4">
+                      <button type="submit" class="btn btn-primary btn-lg fw-bold rounded-pill shadow-sm btn-submit-lead">
+                        <i class="fa fa-check-circle me-2"/>Save Changes
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+          const form = document.getElementById('lead_edit_form');
+          const email = document.getElementById('email_from');
+          const phone = document.getElementById('phone');
+          const emailError = document.getElementById('email_error');
+          const phoneError = document.getElementById('phone_error');
+          
+          // Regex for email validation
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          // Regex for phone (simple, allows +, numbers, spaces, -)
+          const phoneRegex = /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/;
+
+          form.addEventListener('submit', function(event) {
+            let isValid = true;
+
+            // Validate Email
+            if (!emailRegex.test(email.value)) {
+              email.classList.add('is-invalid');
+              isValid = false;
+            } else {
+              email.classList.remove('is-invalid');
+            }
+            
+            // Validate Phone (if field is not empty)
+            if (phone.value &amp;&amp; !phoneRegex.test(phone.value)) {
+              phone.classList.add('is-invalid');
+              isValid = false;
+            } else {
+              phone.classList.remove('is-invalid');
+            }
+
+            if (!isValid) {
+              event.preventDefault(); // Stop form submission
+            }
+          });
+        });
+      </script>
+    </t>
+  </template>
+
+
+  <template id="lead_edit_template_thankyou" name="Lead Edit Thank You Page">
+    <t t-call="website.layout">
+      <style>
+        @keyframes popIn {
+          0% { opacity: 0; transform: scale(0.8); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+        .thankyou-card {
+          animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+      </style>
+
+      <section class="py-5" style="background: linear-gradient(135deg, #017E84, #00b09b); min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+        <div class="container text-center">
+          <div class="shadow-lg rounded-4 p-5 bg-white bg-opacity-25 backdrop-blur-sm thankyou-card" style="max-width: 650px; margin: auto;">
+            
+            <i class="fa fa-check-circle fa-5x mb-4" style="color: #020202ff;"/>
+            <h1 class="display-5 fw-bold mb-3 text-black">Thank You!</h1>
+            <p class="lead mb-4 text-black" style="font-weight: 300;">
+              Your details have been successfully updated.
+            </p>
+
+            <hr class="my-4" style="border-top: 1px solid rgba(255, 255, 255, 0.3); width: 60%; margin: auto;"/>
+
+            <div class="mt-4 text-black" t-if="website.company_id">
+              <h5 class="fw-semibold text-uppercase">Need Assistance?</h5>
+              <p class="mt-2 mb-0" style="font-size: 0.95rem;">
+                <t t-if="website.company_id.phone"><i class="fa fa-phone me-2"/> <span t-field="website.company_id.phone"/><br/></t>
+                <t t-if="website.company_id.email"><i class="fa fa-envelope me-2"/> <span t-field="website.company_id.email"/></t>
+              </p>
+            </div>
+
+            <div class="mt-5">
+              <a href="/" class="btn btn-light btn-lg rounded-pill shadow" style="color:#017E84; font-weight:600;">
+                <i class="fa fa-home me-2"/>Return to Home
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"/>
+      <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+          confetti({
+            particleCount: 150,
+            spread: 90,
+            origin: { y: 0.6 }
+          });
+        });
+      </script>
+    </t>
+  </template>
+
+
+  <template id="lead_invalid_link_template" name="Invalid or Expired Link Page">
+    <t t-call="website.layout">
+      <style>
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+          20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+        .icon-shake {
+          animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+        }
+      </style>
+      
+      <div class="wrap" style="background: linear-gradient(120deg, #f8f9fa, #eef4f7); min-height: 80vh; display: flex; align-items: center;">
+        <div class="container my-5 py-5">
+          <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+              <div class="card shadow-lg border-0" style="border-radius: 16px;">
+                <div class="card-body text-center p-5">
+                  
+                  <i class="fa fa-exclamation-triangle fa-5x text-danger mb-4 icon-shake"></i>
+                  
+                  <h1 class="text-danger mb-3" style="font-weight: 700;">Link Invalid or Expired</h1>
+                  <p class="text-muted mb-4" style="font-size: 1.1rem;">
+                    This link is no longer valid or has already been used.
+                  </p>
+
+                  <a href="/" class="btn btn-primary btn-lg px-5 py-2 fw-bold" style="border-radius: 10px;">
+                    <i class="fa fa-home me-2"></i>Return to Home
+                  </a>
+
+                  <hr class="my-4"/>
+
+                  <div class="text-start small text-muted" t-if="website.company_id">
+                    <p class="fw-bold text-dark">Need Help?</p>
+                    <p t-if="website.company_id.email">Email: <a t-att-href="'mailto:' + website.company_id.email" t-field="website.company_id.email"/></p>
+                    <p t-if="website.company_id.phone">Phone: <span t-field="website.company_id.phone"/></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </t>
+  </template>
+
+</odoo>

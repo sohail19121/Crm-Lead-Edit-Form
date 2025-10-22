@@ -1,0 +1,73 @@
+<odoo>
+  <record id="lead_edit_email_template" model="mail.template">
+    <field name="name">Enhanced CRM Lead Update Request</field>
+    <field name="model_id" ref="crm.model_crm_lead"/>
+    <field name="email_from">{{(object.company_id.email_formatted or user.email_formatted or '')}}</field>
+    <field name="partner_to">{{object.partner_id.id if object.partner_id else ''}}</field>
+    <field name="email_to">{{(object.email_from or '')}}</field>
+    <field name="subject">A quick update regarding your inquiry with {{object.company_id.name}}</field>
+    <field name="body_html"><![CDATA[
+<div style="background-color: #F8F8F8; font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; color: #333; line-height: 1.6; margin: 0; padding: 0;">
+  <span style="display:none; visibility:hidden; mso-hide:all; font-size:1px; color:#ffffff; line-height:1px; max-height:0px; max-width:0px; opacity:0; overflow:hidden;">
+    Please take a moment to update your information.
+  </span>
+
+  <table width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color: #F8F8F8;">
+    <tr>
+      <td align="center">
+        <table width="600" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto; background-color: #ffffff; border-radius: 8px; margin-top: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+          
+          <tr>
+            <td align="center" style="padding: 20px 0;">
+              <img t-att-src="'/logo.png?company=%s' % object.company_id.id" style="max-height: 60px; max-width: 200px;" alt="Company Logo"/>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding: 10px 40px 30px 40px;">
+              <h1 style="font-size: 22px; color: #111; font-weight: 600;">Hello <t t-out="object.partner_name or object.name"/>,</h1>
+              <p style="margin-bottom: 20px;">
+                Thank you for your interest in our services. To ensure we have the most accurate details for your inquiry, please take a moment to review and update your information by clicking the secure button below.
+              </p>
+              
+              <t t-set="edit_url" t-value="'%s/lead/edit/%s' % (object.get_base_url(), object.edit_token)"/>
+              
+              <p style="text-align: center; margin: 30px 0;">
+                <a t-att-href="edit_url"
+                   style="background-color: #017E84; color: #ffffff; padding: 14px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px; display: inline-block;">
+                  Review and Update My Information
+                </a>
+              </p>
+              
+              <p>If you have any questions, please don't hesitate to contact us.</p>
+              
+              <p style="margin-top: 25px;">
+                Best regards,
+                <br/>
+                The <t t-out="object.company_id.name or 'Team'"/>
+              </p>
+            </td>
+          </tr>
+          
+          <tr>
+            <td align="center" style="background-color: #F1F1F1; padding: 20px 40px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; font-size: 12px; color: #666;">
+              <p style="margin: 0;"><strong><t t-out="object.company_id.name"/></strong></p>
+              <p style="margin: 5px 0 0 0;">
+                <t t-if="object.company_id.street"><t t-out="object.company_id.street"/>,</t>
+                <t t-if="object.company_id.city"><t t-out="object.company_id.city"/>,</t>
+                <t t-if="object.company_id.zip"><t t-out="object.company_id.zip"/></t>
+              </p>
+              <p style="margin: 5px 0 0 0;">
+                <t t-if="object.company_id.phone">Phone: <t t-out="object.company_id.phone"/> |</t>
+                <t t-if="object.company_id.website">Website: <a t-att-href="object.company_id.website" style="color: #017E84;"><t t-out="object.company_id.website"/></a></t>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>
+    ]]></field>
+  </record>
+</odoo>

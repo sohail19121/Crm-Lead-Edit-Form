@@ -1,0 +1,16 @@
+<odoo>
+  <record id="view_crm_lead_form_inherit_edit_link" model="ir.ui.view">
+    <field name="name">crm.lead.form.edit.link.button</field>
+    <field name="model">crm.lead</field>
+    <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_send_edit_link"
+                type="object"
+                string="Send Edit Link"
+                class="oe_highlight"
+                icon="fa-envelope"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
